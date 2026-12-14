@@ -1,0 +1,9 @@
+torch
+transformers
+peft
+fastapi
+uvicorn
+pydantic
+scipy
+numpy
+matplotlib

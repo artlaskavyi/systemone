@@ -33,3 +33,13 @@ systemone-lab/
 ├── calibrate.py        # Temperature Scaling on val.jsonl
 ├── eval.py             # Accuracy / ECE / Brier evaluation on test.jsonl
 └── server.py
+```
+
+## How to run
+
+```bash
+pip install -r requirements.txt
+unzip adapter.zip
+python inference.py
+uvicorn server:app --port 8000
+```
