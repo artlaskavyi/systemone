@@ -2,7 +2,7 @@ import string
 
 
 def build_noul_prompt(state, instructions):
-    text = f"State:\n{state}\n\nQuestion:\n{instructions}\n\nOptions:\nY: Yes\nN: No\n\nAnswer:"
+    text = f"State:\n{state}\n\nQuestion:\n{instructions}\n\nOptions:\nY: Yes\nN: No\n\nAnswer:\n"
     return text, ["Y", "N"]
 
 
@@ -15,7 +15,7 @@ def build_choice_prompt(state, instructions, options):
         line = f"{token}: {key} - {desc}" if desc else f"{token}: {key}"
         lines.append(line)
     options_block = "\n".join(lines)
-    text = f"State:\n{state}\n\nQuestion:\n{instructions}\n\nOptions:\n{options_block}\n\nAnswer:"
+    text = f"State:\n{state}\n\nQuestion:\n{instructions}\n\nOptions:\n{options_block}\n\nAnswer:\n"
     return text, allowed
 
 
@@ -27,7 +27,7 @@ def build_score_prompt(state, instructions, levels):
         allowed.append(token)
         lines.append(f"{token}: {level}")
     scale_block = "\n".join(lines)
-    text = f"State:\n{state}\n\nQuestion:\n{instructions}\n\nScale:\n{scale_block}\n\nAnswer:"
+    text = f"State:\n{state}\n\nQuestion:\n{instructions}\n\nScale:\n{scale_block}\n\nAnswer:\n"
     return text, allowed
 
 
