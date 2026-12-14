@@ -22,11 +22,19 @@ def load_calibration(path=CALIBRATION_PATH):
     return temps
 
 
+def pick_dtype():
+    if DEVICE == "cuda" and torch.cuda.get_device_capability()[0] < 8:
+        return torch.float16
+    return torch.bfloat16
+
+
 def load_model(adapter_path="lora_adapter"):
     from transformers import AutoModelForImageTextToText, AutoTokenizer
 
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL)
-    model = AutoModelForImageTextToText.from_pretrained(BASE_MODEL, dtype=torch.bfloat16)
+    dtype = pick_dtype()
+    print(f"Loading {BASE_MODEL} on {DEVICE} in {dtype}")
+    model = AutoModelForImageTextToText.from_pretrained(BASE_MODEL, dtype=dtype)
     if adapter_path:
         from peft import PeftModel
 
@@ -55,7 +63,7 @@ def token_ids(tokenizer, tokens):
 def label_probs(tokenizer, model, prompt, allowed_tokens, qtype=None, temperature=None, return_logits=False):
     inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
     n_tokens = inputs["input_ids"].shape[1]
-    last_logits = model(**inputs).logits[0, -1]
+    last_logits = model(**inputs, use_cache=False, logits_to_keep=1).logits[0, -1]
     logits = last_logits[token_ids(tokenizer, allowed_tokens)].float().cpu()
     if return_logits:
         return logits.tolist(), n_tokens
