@@ -38,7 +38,7 @@ def load_model(adapter_path="lora_adapter"):
     if adapter_path:
         from peft import PeftModel
 
-        model = PeftModel.from_pretrained(model, adapter_path)
+        model = PeftModel.from_pretrained(model, adapter_path, torch_device="cpu")
         model = model.merge_and_unload()
     model.to(DEVICE)
     model.eval()
